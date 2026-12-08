@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.01] - 2026-12-08
+
+### Changed
+- The window opens bigger: 1440 x 960 (was 1320 x 880), or as big as the screen allows. A saved size smaller than that gives way to it.
+
 ## [1.00] - 2026-12-08
 First release.
 

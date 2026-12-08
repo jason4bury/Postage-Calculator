@@ -36,7 +36,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Postage Calculator v<version>".
 $script:AppName     = 'Postage Calculator'
-$script:AppVersion  = '1.00'
+$script:AppVersion  = '1.01'
 $script:Description = 'PowerShell/WPF tool for working out UK Royal Mail postage prices'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Postage-Calculator'
@@ -710,7 +710,7 @@ function Show-Settings {
 # ---------------------------------------------------------------------------
 $mainXaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="1320" Height="880" MinWidth="960" MinHeight="600" WindowStartupLocation="CenterScreen"
+        Width="1440" Height="960" MinWidth="960" MinHeight="600" WindowStartupLocation="CenterScreen"
         FontFamily="Segoe UI" FontSize="14" Background="{Page}" Foreground="{Ink}">
   <Window.Resources>
 STYLES
@@ -1182,7 +1182,7 @@ try {
     $script:Window = $window
     $window.Title = "$script:AppName v$script:AppVersion"   # name and version, so the title bar always shows which build is running
     $area = [Windows.SystemParameters]::WorkArea
-    $script:StartWidth = 1320; $script:StartHeight = 880   # the window's size the first time (and when the saved size is smaller)
+    $script:StartWidth = 1440; $script:StartHeight = 960   # the window's size the first time (and when the saved size is smaller)
     $window.Width  = [Math]::Min($area.Width, $script:StartWidth)
     $window.Height = [Math]::Min($area.Height, $script:StartHeight)
     $saved = @("$($script:Settings.Window)" -split ',' | Where-Object { $_ -ne '' })
