@@ -1,0 +1,23 @@
+{
+  "AppName": "Postage Calculator",
+  "EntryScript": "src\\Postage-Calculator.ps1",
+  "Icon": "assets\\Postage-Calculator.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for working out UK Royal Mail postage prices",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "Postage-Calculator.ps1": "src\\Postage-Calculator.ps1",
+      "Postage-Prices.ps1": "src\\Postage-Prices.ps1",
+      "prices.json": "src\\prices.json",
+      "New-PostageCalculatorShortcut.ps1": "src\\New-PostageCalculatorShortcut.ps1",
+      "Postage Calculator.cmd": "release\\Postage Calculator.cmd",
+      "assets\\Postage-Calculator.ico": "assets\\Postage-Calculator.ico",
+      "assets\\Postage-Calculator.png": "assets\\Postage-Calculator.png",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE"
+    },
+    "Shortcut": "New-PostageCalculatorShortcut.ps1"
+  }
+}
