@@ -36,7 +36,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Postage Calculator v<version>".
 $script:AppName     = 'Postage Calculator'
-$script:AppVersion  = '1.01'
+$script:AppVersion  = '1.02'
 $script:Description = 'PowerShell/WPF tool for working out UK Royal Mail postage prices'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Postage-Calculator'
@@ -500,12 +500,13 @@ function Show-About {
 $script:HelpText = @'
 WHAT IT DOES
 Postage Calculator works out what it costs to post a letter or parcel with Royal Mail, in the UK or abroad. Type the weight, and the size if you know it, and pick where it's going. It tells you which Royal Mail size it is, and lists every service that takes it, cheapest first, with how fast it is and how much compensation cover comes with it. Nothing is needed from the internet.
+The Work it out tab (the one it opens on) is where you put in the letter or parcel; the Prices tab has the price lists.
 
 WEIGHT
 Type the weight and pick g or kg beside it. You can also type the unit, such as 1.5kg or 300g. Weigh it in its packaging: Royal Mail prices go by the weight of the whole thing.
 
 SIZE
-Length, width and depth in cm are optional, but they decide the size: a letter up to 24 x 16.5 x 0.5 cm, a large letter up to 35.3 x 25 x 2.5 cm, a small parcel up to 45 x 35 x 16 cm and a medium parcel up to 61 x 46 x 46 cm. Type them any way round: the app turns it to fit. With no size, it's priced as the smallest size that takes the weight, so add the size to be sure. A box left empty counts as 0 cm.
+Length, width and depth in cm are optional, but they decide the size: a letter up to 24 x 16.5 x 0.5 cm, a large letter up to 35.3 x 25 x 2.5 cm, a small parcel up to 45 x 35 x 16 cm and a medium parcel up to 61 x 46 x 46 cm. Type them any way round: the app turns it to fit. With no size, it's priced as the smallest size that takes the weight, so add the size to be sure. A box left empty counts as 0 cm. Clear weight and size empties the weight and size boxes, ready for the next one, and keeps where it's going.
 If it's too big or too heavy for every Royal Mail size, it says so and why, for example "70 cm long is over 61 cm".
 
 WHERE IT'S GOING
@@ -513,7 +514,7 @@ Type in the Where to? box to find a country, then click it. Everyday names work 
 Abroad, the app prices International Standard: a letter up to 100 g, a large letter up to 750 g, or a parcel up to 2 kg with no side over 60 cm and length + width + depth no more than 90 cm.
 
 POST OFFICE OR ONLINE
-Pick Post Office or stamps if you'll buy the postage over the counter or with stamps, or Online if you'll buy it on Royal Mail's website or Click & Drop and print the label. Many parcel prices are cheaper online. Bought online, Tracked 24 and Tracked 48 take large letters up to 1 kg (750 g at the Post Office).
+Pick At the Post Office or with stamps if you'll buy the postage over the counter or with stamps, or Online if you'll buy it on Royal Mail's website or Click & Drop and print the label. Many parcel prices are cheaper online. Bought online, Tracked 24 and Tracked 48 take large letters up to 1 kg (750 g at the Post Office).
 
 THE ANSWER
 At the top of the answer is the size it is, with the size's limits and why it isn't a smaller size. Under that is the cheapest service, and the cheapest one with tracking. The list shows every service that takes it: the price, the size Royal Mail treats it as (tracked services take letters as large letters), how fast it is, and the compensation cover. Special Delivery with more cover (£1,000 or £2,500) has rows of its own, and so do Tracked 24 and Tracked 48 with a signature.

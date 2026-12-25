@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.02] - 2026-12-25
+
+### Changed
+- **Help** now names every button: the Work it out tab, Clear weight and size, and At the Post Office or with stamps.
+
 ## [1.01] - 2026-12-08
 
 ### Changed
