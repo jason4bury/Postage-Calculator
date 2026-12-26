@@ -36,7 +36,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Postage Calculator v<version>".
 $script:AppName     = 'Postage Calculator'
-$script:AppVersion  = '1.02'
+$script:AppVersion  = '1.03'
 $script:Description = 'PowerShell/WPF tool for working out UK Royal Mail postage prices'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Postage-Calculator'
@@ -152,7 +152,7 @@ function Test-DarkLook {
         'Light' { return $false }
         default {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }  # deliberate: the Windows light/dark setting cannot be read, so the light look
         }
     }
 }
@@ -615,7 +615,7 @@ function Get-PricesInfo {
 }
 
 function Format-CheckedDate([string]$Iso) {
-    try { return ([datetime]::ParseExact($Iso, 'yyyy-MM-dd', $script:Inv)).ToString('d MMM yyyy', $script:Inv) } catch { return $Iso }
+    try { return ([datetime]::ParseExact($Iso, 'yyyy-MM-dd', $script:Inv)).ToString('d MMM yyyy', $script:Inv) } catch { return $Iso }  # deliberate: not a date we know, so it is shown as written
 }
 #endregion PRICES-FILE
 
