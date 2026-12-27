@@ -36,7 +36,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Postage Calculator v<version>".
 $script:AppName     = 'Postage Calculator'
-$script:AppVersion  = '1.03'
+$script:AppVersion  = '1.04'
 $script:Description = 'PowerShell/WPF tool for working out UK Royal Mail postage prices'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Postage-Calculator'
@@ -498,84 +498,128 @@ function Show-About {
 #  Help
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
-WHAT IT DOES
+=== Getting started
+## What it does
 Postage Calculator works out what it costs to post a letter or parcel with Royal Mail, in the UK or abroad. Type the weight, and the size if you know it, and pick where it's going. It tells you which Royal Mail size it is, and lists every service that takes it, cheapest first, with how fast it is and how much compensation cover comes with it. Nothing is needed from the internet.
 The Work it out tab (the one it opens on) is where you put in the letter or parcel; the Prices tab has the price lists.
+## Please note
+The prices are Royal Mail's published ones, typed in by hand. Postage Calculator isn't connected with Royal Mail, so check with Royal Mail or the Post Office before you rely on a price.
 
-WEIGHT
+=== Working it out
+## Weight
 Type the weight and pick g or kg beside it. You can also type the unit, such as 1.5kg or 300g. Weigh it in its packaging: Royal Mail prices go by the weight of the whole thing.
-
-SIZE
-Length, width and depth in cm are optional, but they decide the size: a letter up to 24 x 16.5 x 0.5 cm, a large letter up to 35.3 x 25 x 2.5 cm, a small parcel up to 45 x 35 x 16 cm and a medium parcel up to 61 x 46 x 46 cm. Type them any way round: the app turns it to fit. With no size, it's priced as the smallest size that takes the weight, so add the size to be sure. A box left empty counts as 0 cm. Clear weight and size empties the weight and size boxes, ready for the next one, and keeps where it's going.
+## Size
+Length, width and depth in cm are optional, but they decide the size:
+- a letter up to 24 x 16.5 x 0.5 cm,
+- a large letter up to 35.3 x 25 x 2.5 cm,
+- a small parcel up to 45 x 35 x 16 cm,
+- and a medium parcel up to 61 x 46 x 46 cm.
+Type them any way round: the app turns it to fit. With no size, it's priced as the smallest size that takes the weight, so add the size to be sure. A box left empty counts as 0 cm. Clear weight and size empties the weight and size boxes, ready for the next one, and keeps where it's going.
 If it's too big or too heavy for every Royal Mail size, it says so and why, for example "70 cm long is over 61 cm".
-
-WHERE IT'S GOING
-Type in the Where to? box to find a country, then click it. Everyday names work too, such as US or America for the USA, Ireland, Holland or Czechia; the list shows Royal Mail's own names. The United Kingdom is at the top; Jersey, Guernsey, Alderney, Sark and the Isle of Man are priced as the UK too. Abroad, Royal Mail puts each country in a zone (Europe 1, 2 or 3, or World 1, 2 or 3), and the zone sets the price. The zone for each country comes from Royal Mail's zone list as it stood when these prices were put in; if Royal Mail's own website says otherwise, Royal Mail is right.
+## Where it's going
+Type in the Where to? box to find a country, then click it. Everyday names work too, such as US or America for the USA, Ireland, Holland or Czechia; the list shows Royal Mail's own names. The United Kingdom is at the top; Jersey, Guernsey, Alderney, Sark and the Isle of Man are priced as the UK too.
+Abroad, Royal Mail puts each country in a zone (Europe 1, 2 or 3, or World 1, 2 or 3), and the zone sets the price. The zone for each country comes from Royal Mail's zone list as it stood when these prices were put in; if Royal Mail's own website says otherwise, Royal Mail is right.
 Abroad, the app prices International Standard: a letter up to 100 g, a large letter up to 750 g, or a parcel up to 2 kg with no side over 60 cm and length + width + depth no more than 90 cm.
-
-POST OFFICE OR ONLINE
+## Post Office or online
 Pick At the Post Office or with stamps if you'll buy the postage over the counter or with stamps, or Online if you'll buy it on Royal Mail's website or Click & Drop and print the label. Many parcel prices are cheaper online. Bought online, Tracked 24 and Tracked 48 take large letters up to 1 kg (750 g at the Post Office).
+## The answer
+At the top of the answer is the size it is, with the size's limits and why it isn't a smaller size. Under that is the cheapest service, and the cheapest one with tracking.
+- The list shows every service that takes it: the price, the size Royal Mail treats it as (tracked services take letters as large letters), how fast it is, and the compensation cover.
+- Special Delivery with more cover (£1,000 or £2,500) has rows of its own, and so do Tracked 24 and Tracked 48 with a signature.
+- Click a row to copy its price, ready to paste anywhere. Ctrl+C copies the row you're on, too.
 
-THE ANSWER
-At the top of the answer is the size it is, with the size's limits and why it isn't a smaller size. Under that is the cheapest service, and the cheapest one with tracking. The list shows every service that takes it: the price, the size Royal Mail treats it as (tracked services take letters as large letters), how fast it is, and the compensation cover. Special Delivery with more cover (£1,000 or £2,500) has rows of its own, and so do Tracked 24 and Tracked 48 with a signature.
-Click a row to copy its price, ready to paste anywhere. Ctrl+C copies the row you're on, too.
-
-THE PRICES TAB
-Prices shows every price list in full: each UK service by size and weight, International Standard by zone (Post Office and online), and which countries are in which zone. It says the date the prices are from. Royal Mail usually changes its prices in April and October, so once the next 1 April or 1 October after that date has come, a short note in red above the answer and on the Prices tab says the prices may be out of date, with a How to update link to this part of Help. Nothing pops up.
-
-UPDATING THE PRICES
-The prices are in a file called prices.json. When a new version of Postage Calculator comes out with Royal Mail's new prices, the simplest way is to download it. To change them without waiting for a new version, open Settings and click Open prices file: the first time, this puts a copy of the built-in prices in %APPDATA%\Postage Calculator\prices.json and opens it in Notepad. Change the prices there, save it, then click Reload prices (or start the app again). Your copy is used instead of the built-in prices from then on. Use the built-in prices puts yours aside (it's renamed, not deleted) and goes back to the ones that came with the app.
+=== Prices
+## The Prices tab
+Prices shows every price list in full: each UK service by size and weight, International Standard by zone (Post Office and online), and which countries are in which zone. It says the date the prices are from.
+Royal Mail usually changes its prices in April and October, so once the next 1 April or 1 October after that date has come, a short note in red above the answer and on the Prices tab says the prices may be out of date, with a How to update link to this part of Help. Nothing pops up.
+## Updating the prices
+The prices are in a file called prices.json. When a new version of Postage Calculator comes out with Royal Mail's new prices, the simplest way is to download it. To change them without waiting for a new version:
+1. Open Settings and click Open prices file: the first time, this puts a copy of the built-in prices in %APPDATA%\Postage Calculator\prices.json and opens it in Notepad.
+2. Change the prices there, save it, then click Reload prices (or start the app again). Your copy is used instead of the built-in prices from then on.
+Use the built-in prices puts yours aside (it's renamed, not deleted) and goes back to the ones that came with the app.
 Each price is written as [top of the weight band in grams, Post Office price, Online price]. When you put in new prices, change pricesFrom (such as 1 April 2027) and pricesFromDate (such as 2027-04-01) at the top of the file too: the out-of-date note goes by pricesFromDate. If your file can't be read, the app says so and uses the built-in prices.
 
-SETTINGS
+=== More
+## Settings
 Settings has the look: Light, Dark or the same as Windows (the start setting), used from the next start, and the prices file buttons. Settings stays open after Save; Close shuts it.
-
-WHERE YOUR SETTINGS ARE KEPT
+## Where your settings are kept
 Your settings (the look, where it was going last, Post Office or online, g or kg, and the window's size and place) are kept on this PC in %APPDATA%\Postage Calculator\settings.json. About shows the full path. Nothing is sent anywhere.
-
-PLEASE NOTE
-The prices are Royal Mail's published ones, typed in by hand. Postage Calculator isn't connected with Royal Mail, so check with Royal Mail or the Post Office before you rely on a price.
 '@
 
 function Show-Help {
-    <# Help, scrolled to a section if one is named (its heading, such as 'UPDATING THE PRICES'). #>
-    param([string]$Section)
+    <# Help, one page per topic (buttons along the top). -Topic opens a page, such as More. #>
+    param([string]$Topic = 'Getting started', $Owner = $script:Window)
     $x = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="720" Height="660" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
-        FontFamily="Segoe UI" FontSize="13.5" Background="{Card}" Foreground="{Ink}">
+        Width="1100" Height="880" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14.5" Background="{Card}" Foreground="{Ink}">
   <Window.Resources>
 STYLES
   </Window.Resources>
-  <DockPanel Margin="22,18,22,16">
+  <DockPanel Margin="24,18,24,16">
+    <WrapPanel x:Name="HelpTabs" DockPanel.Dock="Top" Margin="0,0,0,14"/>
     <Button x:Name="HelpClose" DockPanel.Dock="Bottom" Content="Close" HorizontalAlignment="Right" MinWidth="80" Margin="0,14,0,0" IsCancel="True" IsDefault="True"/>
-    <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,10,0"/></ScrollViewer>
+    <Border BorderBrush="{Line}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+      <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,14,0" MaxWidth="880" HorizontalAlignment="Left"/></ScrollViewer>
+    </Border>
   </DockPanel>
 </Window>
 '@
-    $w = New-XamlWindow $x $script:Window
+    $w = New-XamlWindow $x $Owner
     $w.Title = "$script:AppName Help"
-    $script:HelpWindow = $w
-    # One text block per section, so Help can open at a section.
-    $hostPanel = $w.FindName('HelpHost'); $scroll = $w.FindName('HelpScroll')
-    $script:HelpSections = @{}
-    $tb = $null
+    $pages = [ordered]@{}
+    $name = ''
     foreach ($line in ($script:HelpText -split "`r?`n")) {
-        $isHead = $line -cmatch '^[A-Z][A-Z ,:?'']+$'
-        if ($isHead -or -not $tb) {
+        if ($line -match '^=== (.+)$') { $name = $Matches[1]; $pages[$name] = New-Object System.Collections.Generic.List[string]; continue }
+        if ($name) { $pages[$name].Add($line) }
+    }
+    $state = @{ Window = $w; Pages = $pages; Host = $w.FindName('HelpHost'); Scroll = $w.FindName('HelpScroll'); Tabs = $w.FindName('HelpTabs'); Buttons = @{} }
+    $state.Show = {
+        param($st, [string]$Page)
+        $hostPanel = $st.Host
+        $hostPanel.Children.Clear()
+        foreach ($k in $st.Buttons.Keys) {
+            $b = $st.Buttons[$k]
+            if ($k -eq $Page) { $b.Style = $st.Window.FindResource('Accent') } else { $b.ClearValue([Windows.FrameworkElement]::StyleProperty) }
+        }
+        $title = New-Object Windows.Controls.TextBlock
+        $title.Text = $Page; $title.FontSize = 22; $title.FontWeight = 'SemiBold'; $title.Margin = '0,0,0,4'
+        [void]$hostPanel.Children.Add($title)
+        foreach ($line in $st.Pages[$Page]) {
+            if (-not $line.Trim()) { continue }
             $tb = New-Object Windows.Controls.TextBlock
-            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 21
+            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 22
+            if ($line -match '^## (.+)$') {
+                $tb.Text = $Matches[1]; $tb.FontWeight = 'SemiBold'; $tb.FontSize = 16; $tb.Foreground = Get-Brush 'Accent'; $tb.Margin = '0,16,0,6'
+                [void]$hostPanel.Children.Add($tb); continue
+            }
+            $mark = ''
+            if ($line -match '^(\d+)\. (.+)$') { $mark = "$($Matches[1])."; $line = $Matches[2] }
+            elseif ($line -match '^- (.+)$') { $mark = [string][char]0x2022; $line = $Matches[1] }
+            if ($mark) {
+                $row = New-Object Windows.Controls.DockPanel
+                $row.Margin = '6,2,0,4'
+                $m = New-Object Windows.Controls.TextBlock
+                $m.Text = $mark; $m.Width = 26; $m.Foreground = Get-Brush 'Accent'; $m.FontWeight = 'SemiBold'; $m.LineHeight = 22
+                [Windows.Controls.DockPanel]::SetDock($m, 'Left')
+                $tb.Text = $line
+                [void]$row.Children.Add($m); [void]$row.Children.Add($tb)
+                [void]$hostPanel.Children.Add($row); continue
+            }
+            $tb.Text = $line; $tb.Margin = '0,0,0,6'
             [void]$hostPanel.Children.Add($tb)
-            if ($isHead) { $script:HelpSections[$line] = $tb }
-        } elseif ($tb.Inlines.Count) { $tb.Inlines.Add((New-Object Windows.Documents.LineBreak)) }
-        $run = New-Object Windows.Documents.Run $line
-        if ($isHead) { $run.FontWeight = 'SemiBold'; $run.Foreground = Get-Brush 'Accent' }
-        $tb.Inlines.Add($run)
+        }
+        $st.Scroll.ScrollToTop()
     }
-    if ($Section -and $script:HelpSections[$Section]) {
-        $target = $script:HelpSections[$Section]
-        $w.Add_ContentRendered({ $scroll.ScrollToVerticalOffset($target.TranslatePoint((New-Object Windows.Point 0, 0), $hostPanel).Y) }.GetNewClosure())
+    foreach ($p in $pages.Keys) {
+        $b = New-Object Windows.Controls.Button
+        $b.Content = $p; $b.Margin = '0,0,8,8'; $b.MinWidth = 90; $b.Tag = @{ St = $state; Page = $p }
+        $b.Add_Click({ & $this.Tag.St.Show $this.Tag.St $this.Tag.Page })
+        $state.Buttons[$p] = $b
+        [void]$state.Tabs.Children.Add($b)
     }
+    if (-not $pages.Contains($Topic)) { $Topic = @($pages.Keys)[0] }
+    & $state.Show $state $Topic
     $w.FindName('HelpClose').Add_Click({ [Windows.Window]::GetWindow($this).Close() })
     [void]$w.ShowDialog()
 }
@@ -1025,7 +1069,7 @@ function Set-OldNote([Windows.Controls.TextBlock]$Tb) {
     $Tb.Inlines.Add($run)
     $link = New-Object Windows.Documents.Hyperlink (New-Object Windows.Documents.Run 'How to update')
     $link.Foreground = Get-Brush 'Accent'; $link.FontWeight = 'SemiBold'
-    $link.Add_Click({ Show-Help -Section 'UPDATING THE PRICES' })
+    $link.Add_Click({ Show-Help 'Prices' })
     $Tb.Inlines.Add($link)
     $Tb.Visibility = 'Visible'
 }
